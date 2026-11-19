@@ -1,0 +1,59 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+<meta charset="UTF-8"> 
+<meta 
+name="viewport" 
+scale=1.0"> 
+content="width=device-width, 
+<title>Login - Fintech Dashboard</title> 
+<link rel="stylesheet" href="/css/style.css"> 
+</head> 
+<body> 
+<main class="container"> 
+<section class="card"> 
+<h1>Welcome Back</h1> 
+initial
+ 
+      <p class="subtitle"> 
+        Log in to access your account. 
+      </p> 
+ 
+      <form id="loginForm"> 
+ 
+        <div class="form-group"> 
+          <label for="username">Username</label> 
+          <input 
+            type="text" 
+            id="username" 
+            required 
+          > 
+        </div> 
+ 
+        <div class="form-group"> 
+          <label for="password">Password</label> 
+          <input 
+            type="password" 
+            id="password" 
+            required 
+          > 
+        </div> 
+ 
+        <button type="submit" id="loginButton"> 
+          Login 
+        </button> 
+ 
+        <div id="message" class="message"></div> 
+      </form> 
+ 
+      <p class="auth-link"> 
+        Don't have an account? 
+        <a href="/signup.html">Create Account</a> 
+      </p> 
+    </section> 
+  </main> 
+ 
+  <script src="/js/api.js"></script> 
+  <script src="/js/login.js"></script> 
+</body> 
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+<meta charset="UTF-8"> 
+<meta 
+name="viewport" 
+scale=1.0"> 
+content="width=device-width, 
+<title>My Dashboard - Fintech</title> 
+<link rel="stylesheet" href="/css/style.css"> 
+</head> 
+<body> 
+<main class="dashboard-container"> 
+<header class="dashboard-header"> 
+<div> 
+<h1>My Dashboard</h1> 
+<p id="welcomeMessage">Loading account...</p> 
+</div> 
+initial
+      <button type="button" id="logoutButton"> 
+        Logout 
+      </button> 
+    </header> 
+
+    <div class="profile-section"> 
+      <h3>Profile Picture</h3> 
+      <img 
+      id="profileImage" 
+      src="" 
+      alt="Profile Picture" 
+      width="120" 
+      height="120" 
+      /> 
+      <form id="uploadForm"> 
+      <input 
+      type="file" 
+      id="profileFile" 
+      name="profile" 
+      accept="image/jpeg,image/png,image/webp" 
+      required 
+      /> 
+      <button type="submit">Upload Image</button> 
+      </form> 
+      <p id="uploadMessage"></p> 
+    </div> 
+ 
+    <section class="balance-card"> 
+      <p>Available Balance</p> 
+      <div class="balance" id="balance"> 
+        Loading... 
+      </div> 
+    </section> 
+ 
+    <nav class="dashboard-actions"> 
+      <a href="/transactions.html">Make Transaction</a> 
+      <a href="/dashboard.html">Refresh Dashboard</a> 
+    </nav> 
+ 
+    <section> 
+      <h2>Recent Transactions</h2> 
+ 
+      <p id="transactionMessage">Loading transactions...</p> 
+ 
+      <div id="transactionList"></div> 
+    </section> 
+
+    <section class="verification-section"> 
+<h3>Identity Verification</h3> 
+<p> 
+Upload a short video for identity verification. 
+Your video must not exceed 25MB or 60 seconds. 
+</p> 
+      <form id="verificationForm"> 
+      <label for="verificationVideo"> 
+      Select Verification Video 
+      </label> 
+      <input 
+      type="file" 
+      id="verificationVideo" 
+      name="video" 
+      accept="video/mp4,video/webm,video/quicktime" 
+      required 
+      /> 
+      <button type="submit" id="verificationButton"> 
+      Submit Verification Video 
+      </button> 
+      </form> 
+      <p id="verificationMessage"></p> 
+      <p> 
+      Verification Status: 
+      <strong id="verificationStatus">Not submitted</strong> 
+      </p> 
+
+      <form id="depositForm"> 
+        <label for="amount">Deposit Amount (₦)</label> 
+      
+        <input 
+          type="number" 
+          id="amount" 
+          min="100" 
+          max="1000000" 
+          step="1" 
+          required 
+        /> 
+      
+        <button type="submit"> 
+          Continue to Payment 
+        </button> 
+      </form> 
+      
+      <p id="paymentMessage"></p>
+    </section> 
+ 
+  </main> 
+ 
+  <script src="/js/api.js"></script> 
+  <script src="/js/dashboard.js"></script> 
+  <script src="/js/profile.js"></script> 
+  <script src="/js/video.js"></script> 
+
+</body> 
+</html>

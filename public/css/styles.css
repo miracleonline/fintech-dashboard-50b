@@ -1,0 +1,191 @@
+* { 
+box-sizing: border-box; 
+margin: 0; 
+padding: 0; 
+} 
+body { 
+font-family: Arial, sans-serif; 
+background: #f4f6fa; 
+color: #1f2937; 
+min-height: 100vh; 
+} 
+.container { 
+width: 100%; 
+max-width: 460px; 
+margin: 60px auto; 
+padding: 24px; 
+} 
+ 
+.card { 
+  background: #ffffff; 
+  padding: 28px; 
+  border-radius: 12px; 
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06); 
+} 
+ 
+h1 { 
+  margin-bottom: 10px; 
+  font-size: 26px; 
+} 
+ 
+.subtitle { 
+  color: #6b7280; 
+  margin-bottom: 24px; 
+  line-height: 1.5; 
+} 
+ 
+.form-group { 
+  margin-bottom: 18px; 
+} 
+ 
+label { 
+  display: block; 
+  font-weight: 600; 
+  margin-bottom: 8px; 
+} 
+ 
+input, 
+select { 
+  width: 100%; 
+  padding: 12px; 
+  border: 1px solid #d1d5db; 
+  border-radius: 7px; 
+  font-size: 15px; 
+} 
+ 
+button { 
+  width: 100%; 
+  padding: 13px; 
+  background: #173f8a; 
+  color: #ffffff; 
+  border: none; 
+  border-radius: 7px; 
+  cursor: pointer; 
+  font-size: 15px; 
+  font-weight: 600; 
+} 
+ 
+button:hover { 
+  background: #102f68; 
+} 
+ 
+button:disabled { 
+  opacity: 0.6; 
+  cursor: not-allowed; 
+} 
+ 
+.message { 
+  margin-top: 15px; 
+  padding: 10px; 
+  border-radius: 6px; 
+  display: none; 
+} 
+ 
+.message.success { 
+  display: block; 
+  color: #166534; 
+  background: #dcfce7; 
+} 
+ 
+.message.error { 
+  display: block; 
+  color: #991b1b; 
+  background: #fee2e2; 
+} 
+ 
+a { 
+  color: #173f8a; 
+  text-decoration: none; 
+} 
+ 
+.auth-link { 
+  margin-top: 20px; 
+  text-align: center; 
+  font-size: 14px; 
+} 
+ 
+.dashboard-container { 
+  max-width: 900px; 
+  margin: 40px auto; 
+  padding: 20px; 
+} 
+ 
+.dashboard-header { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  gap: 15px; 
+  margin-bottom: 25px; 
+} 
+ 
+.dashboard-header button { 
+  width: auto; 
+  padding: 10px 18px; 
+} 
+ 
+.balance-card { 
+  background: #173f8a; 
+  color: white; 
+  padding: 28px; 
+  border-radius: 12px; 
+  margin-bottom: 24px; 
+} 
+ 
+.balance-card p { 
+  margin-bottom: 12px; 
+  opacity: 0.85; 
+} 
+ 
+.balance { 
+  font-size: 32px; 
+  font-weight: bold; 
+} 
+ 
+.dashboard-actions { 
+  display: flex; 
+  gap: 12px; 
+  margin-bottom: 25px; 
+} 
+ 
+.dashboard-actions a { 
+  flex: 1; 
+  text-align: center; 
+  padding: 13px; 
+  background: #ffffff; 
+  border-radius: 7px; 
+} 
+ 
+.transaction-item { 
+  background: white; 
+  padding: 16px; 
+  margin-bottom: 10px; 
+  border-radius: 8px; 
+  display: flex; 
+  justify-content: space-between; 
+  gap: 12px; 
+} 
+ 
+.credit { 
+  color: #15803d; 
+} 
+ 
+.debit { 
+  color: #dc2626; 
+} 
+ 
+@media (max-width: 600px) { 
+  .container, 
+  .dashboard-container { 
+    margin: 20px auto; 
+    padding: 15px; 
+  } 
+ 
+  .dashboard-header { 
+    align-items: flex-start; 
+    flex-direction: column; 
+  } 
+ 
+  .dashboard-actions { 
+    flex-direction: column; 
+  } 
+} 

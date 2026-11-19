@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify Email - Fintech Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <h1>Verify Your Email</h1>
+      <p class="subtitle" id="emailSubtitle">
+        Enter the verification code sent to your email address.
+      </p>
+
+      <form id="verifyForm">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="otp">Verification Code</label>
+          <input
+            type="text"
+            id="otp"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            maxlength="6"
+            required
+          >
+        </div>
+
+        <button type="submit" id="verifyButton">
+          Verify Email
+        </button>
+
+        <div id="message" class="message"></div>
+      </form>
+
+      <p class="auth-link">
+        Didn't receive a code?
+        <button type="button" id="resendButton" class="link-btn">Resend OTP</button>
+      </p>
+
+      <p class="auth-link">
+        Already verified?
+        <a href="/login.html">Log in</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/verify-otp.js"></script>
+</body>
+</html>
