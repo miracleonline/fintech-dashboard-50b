@@ -14,6 +14,7 @@ import profileRoutes from "./routes/profileRoutes.js";
 import swaggerUi from "swagger-ui-express"; 
 import swaggerSpec from "./swagger.js"; 
 import errorHandler from "./middleware/errorHandler.js"; 
+import requestLogger from "./middleware/requestLogger.js"; 
 const __filename = fileURLToPath(import.meta.url); 
 const __dirname = path.dirname(__filename); 
 const app = express(); 
@@ -63,6 +64,8 @@ message: "Too many requests. Please try again later.",
 }); 
 // Apply rate limiting to API requests 
 app.use("/api", apiLimiter); 
+app.use(requestLogger); 
+
 // Health-check endpoint 
 app.get("/health", (req, res) => { 
 res.status(200).json({ 
