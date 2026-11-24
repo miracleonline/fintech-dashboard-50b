@@ -3,6 +3,7 @@ import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 import RefreshToken from '../models/RefreshToken.js';
 import { sendVerificationEmail } from '../services/emailService.js';
+import { trackEvent } from '../services/analyticsService.js';
 
 const generateOtp = () => {
  return crypto.randomInt(100000, 1000000).toString();
@@ -74,7 +75,6 @@ const issueSession = async (user, familyId = crypto.randomUUID()) =>
  };
 };
 // Register
-// Replace register in controllers/authController.js
 export const register = async (req, res) => {
   try {
     const { username, email, password } = req.body;
@@ -141,6 +141,7 @@ export const register = async (req, res) => {
 
     
     console.log(`[DEV OTP] ${normalizedEmail}: ${otp}`);
+    await trackEvent("user_registered", user._id); 
 
 
     return res.status(201).json({
@@ -159,7 +160,7 @@ export const register = async (req, res) => {
   }
 };
 
-// Add verifyEmail controller
+// verifyEmail controller
 export const verifyEmail = async (req, res) => {
   try {
     const { email, otp } = req.body;
@@ -205,6 +206,8 @@ export const verifyEmail = async (req, res) => {
     const session = await issueSession(user);
     setRefreshCookie(res, session.refreshToken);
 
+    await trackEvent("otp_verified", user._id); 
+
     return res.status(200).json({
       message: 'Email verified successfully.',
       user: {
@@ -223,7 +226,7 @@ export const verifyEmail = async (req, res) => {
   }
 };
 
-// Add resendOtp controller
+// resendOtp controller
 export const resendOtp = async (req, res) => {
   try {
     const { email } = req.body;
@@ -300,6 +303,8 @@ export const login = async (req, res) => {
 
     const session = await issueSession(user);
     setRefreshCookie(res, session.refreshToken);
+
+    await trackEvent("user_logged_in", user._id); 
 
     return res.json({
       user: {
