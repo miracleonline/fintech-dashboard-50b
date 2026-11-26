@@ -4,11 +4,23 @@ import User from "../models/User.js";
 import Transaction from "../models/Transaction.js";
 import { createAuthenticatedUser } from "./helpers.js";
 
+async function seedOpeningBalance(user, amount) {
+  await Transaction.create({
+    user: user._id,
+    type: "credit",
+    amount,
+    description: "Opening balance",
+    balanceAfter: amount,
+  });
+}
+
 describe("Fintech dashboard", () => {
   test("returns the authenticated user's current balance", async () => {
     const { user, token } = await createAuthenticatedUser({
       balance: 2500,
     });
+    await seedOpeningBalance(user, 2500);
+
     const response = await request(app)
       .get("/api/dashboard")
       .set("Authorization", `Bearer ${token}`);
@@ -27,10 +39,13 @@ describe("Fintech dashboard", () => {
       email: "first-user@example.com",
       balance: 1500,
     });
+    await seedOpeningBalance(firstUser, 1500);
+
     const secondUser = await createAuthenticatedUser({
       email: "second-user@example.com",
       balance: 9000,
     });
+    await seedOpeningBalance(secondUser.user, 9000);
 
     const response = await request(app)
       .get("/api/dashboard")
@@ -51,6 +66,8 @@ describe("Fintech dashboard", () => {
     const { user, token } = await createAuthenticatedUser({
       balance: 1000,
     });
+    await seedOpeningBalance(user, 1000);
+
     const creditResponse = await request(app)
       .post("/api/transactions")
       .set("Authorization", `Bearer ${token}`)

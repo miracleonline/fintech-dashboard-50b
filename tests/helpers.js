@@ -1,7 +1,6 @@
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import User from "../models/User.js";
-import Transaction from "../models/Transaction.js";
 
 export async function createTestUser(overrides = {}) {
   const hashedPassword = await bcrypt.hash("TestPassword123!", 10);
@@ -18,19 +17,8 @@ export async function createTestUser(overrides = {}) {
     ...overrides,
   });
 
-  if (user.balance > 0) {
-    await Transaction.create({
-      user: user._id,
-      type: "credit",
-      amount: user.balance,
-      description: "Opening balance",
-      balanceAfter: user.balance,
-    });
-  }
-
   return user;
 }
-
 
 export function createAccessToken(user) {
   return jwt.sign(
@@ -53,4 +41,3 @@ export async function createAuthenticatedUser(overrides = {}) {
   const token = createAccessToken(user);
   return { user, token };
 }
-

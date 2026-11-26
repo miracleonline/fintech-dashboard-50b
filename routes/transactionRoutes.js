@@ -1,9 +1,6 @@
 import express from 'express'; 
 const router = express.Router(); 
 import { 
-makeTransaction 
-} from '../controllers/transactionController.js'; 
-import { 
 protect 
 } from '../middleware/authMiddleware.js';
 
