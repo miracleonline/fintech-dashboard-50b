@@ -25,6 +25,7 @@ jobs:
     env:
       NODE_ENV: test
       JWT_SECRET: test-secret
+      RESEND_API_KEY: re_test_123456789
 
     steps:
       - name: Checkout repository
