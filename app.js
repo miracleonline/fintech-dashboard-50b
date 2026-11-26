@@ -147,4 +147,9 @@ process.exit(1);
 } 
 process.on("SIGTERM", () => shutdown("SIGTERM")); 
 process.on("SIGINT", () => shutdown("SIGINT")); 
-startServer(); 
+
+if (process.env.NODE_ENV !== "test") {
+  startServer();
+}
+
+export default app;

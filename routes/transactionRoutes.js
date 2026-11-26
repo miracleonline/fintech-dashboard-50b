@@ -7,6 +7,14 @@ import {
 protect 
 } from '../middleware/authMiddleware.js';
 
+import {
+  makeTransaction,
+  getTransactions,
+} from "../controllers/transactionController.js";
+
+router.get("/", protect, getTransactions);
+router.post("/", protect, makeTransaction);
+
 /** 
  * @swagger 
  * /api/transactions: 

@@ -4,7 +4,7 @@
   "description": "",
   "main": "app.js",
   "scripts": {
-    "test": "jest --runInBand",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand",
     "dev": "nodemon app.js",
     "start": "node app.js"
   },
@@ -12,6 +12,13 @@
   "author": "",
   "license": "ISC",
   "type": "module",
+  "jest": {
+    "transform": {},
+    "setupFilesAfterEnv": [
+      "./tests/setup.js"
+    ],
+    "testTimeout": 30000
+  },
   "dependencies": {
     "@sentry/node": "^11.17.0",
     "axios": "^1.21.1",
@@ -37,6 +44,7 @@
   },
   "devDependencies": {
     "jest": "^30.5.2",
+    "mongodb-memory-server": "^11.4.0",
     "nodemon": "^3.1.14",
     "supertest": "^7.3.2"
   }

@@ -122,3 +122,17 @@ return next(error);
 await session.endSession(); 
 } 
 }; 
+
+export const getTransactions = async (req, res, next) => {
+  try {
+    const transactions = await Transaction.find({ user: req.user._id }).sort({
+      createdAt: -1,
+    });
+    return res.status(200).json({
+      success: true,
+      transactions,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
