@@ -1,5 +1,3 @@
-.github/workflows/ci.yml 
-Add the following workflow: 
 name: Fintech Dashboard CI 
 on: 
 push: 
