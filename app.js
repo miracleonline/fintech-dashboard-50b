@@ -82,7 +82,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/dashboard", dashboardRoutes); 
 app.use("/api/transactions", transactionRoutes); 
 app.use("/api/profile", profileRoutes); 
-app.use("/api/payment", paymentRoutes); 
+app.use("/api/payments", paymentRoutes); 
 // API documentation 
 if (process.env.ENABLE_API_DOCS === "true") { 
 app.use( 
