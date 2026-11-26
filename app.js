@@ -12,6 +12,7 @@ import authRoutes from "./routes/authRoutes.js";
 import dashboardRoutes from "./routes/dashboardRoutes.js"; 
 import transactionRoutes from "./routes/transactionRoutes.js"; 
 import profileRoutes from "./routes/profileRoutes.js"; 
+import paymentRoutes from "./routes/paymentRoutes.js"; 
 import swaggerUi from "swagger-ui-express"; 
 import swaggerSpec from "./swagger.js"; 
 import errorHandler from "./middleware/errorHandler.js"; 
@@ -81,6 +82,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/dashboard", dashboardRoutes); 
 app.use("/api/transactions", transactionRoutes); 
 app.use("/api/profile", profileRoutes); 
+app.use("/api/payment", paymentRoutes); 
 // API documentation 
 if (process.env.ENABLE_API_DOCS === "true") { 
 app.use( 
