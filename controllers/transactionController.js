@@ -108,6 +108,24 @@ amount,
 description: description?.trim() || '', 
 balanceAfter: updatedUser.balance 
 }], 
+
+
+await addEmailJob({ 
+to: user.email, 
+subject: "Transaction Successful", 
+text: `Your ${transaction.type} transaction of ${transaction.amount} 
+was successful.`, 
+html: ` 
+<h2>Transaction Successful</h2> 
+<p>Hello ${user.name},</p> 
+<p> 
+Your ${transaction.type} transaction 
+of ${transaction.amount} was successful. 
+</p> 
+<p>Thank you for using our platform.</p> 
+`, 
+}); 
+
 { session } 
 ); 
 createdTransaction = transaction; 

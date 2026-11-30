@@ -1,4 +1,5 @@
 import { resend } from "../config/resend.js"; 
+import nodemailer from "nodemailer"; 
 
 export const sendVerificationEmail = async (email, otp) => { 
 const { data, error } = await resend.emails.send({ 
@@ -25,3 +26,39 @@ throw new Error("Unable to send verification email");
 } 
 return data; 
 };
+
+if ( 
+!process.env.SMTP_HOST || 
+!process.env.SMTP_USER || 
+!process.env.SMTP_PASSWORD 
+) { 
+throw new Error("Email service environment variables are missing"); 
+} 
+const transporter = nodemailer.createTransport({ 
+host: process.env.SMTP_HOST, 
+port: Number(process.env.SMTP_PORT || 587), 
+secure: process.env.SMTP_SECURE === "true", 
+auth: { 
+user: process.env.SMTP_USER, 
+pass: process.env.SMTP_PASSWORD, 
+}, 
+}); 
+export const sendEmail = async ({ 
+to, 
+subject, 
+text, 
+html, 
+}) => { 
+if (!to || !subject || (!text && !html)) { 
+throw new Error("Invalid email job data"); 
+} 
+const result = await transporter.sendMail({ 
+from: process.env.EMAIL_FROM || process.env.SMTP_USER, 
+to, 
+subject, 
+text, 
+html, 
+}); 
+console.log("Email sent:", result.messageId); 
+return result; 
+}; 
