@@ -2,6 +2,7 @@ import mongoose from 'mongoose';
 import User from '../models/User.js'; 
 import Transaction from '../models/Transaction.js'; 
 import AppError from '../utils/AppError.js';
+import { addEmailJob } from '../queues/emailQueue.js';
 
 export const makeTransaction = async (req, res, next) => { 
 const { type, amount, description } = req.body; 
@@ -108,16 +109,17 @@ amount,
 description: description?.trim() || '', 
 balanceAfter: updatedUser.balance 
 }], 
-
+{ session } 
+); 
 
 await addEmailJob({ 
-to: user.email, 
+to: updatedUser.email, 
 subject: "Transaction Successful", 
 text: `Your ${transaction.type} transaction of ${transaction.amount} 
 was successful.`, 
 html: ` 
 <h2>Transaction Successful</h2> 
-<p>Hello ${user.name},</p> 
+<p>Hello ${updatedUser.username},</p> 
 <p> 
 Your ${transaction.type} transaction 
 of ${transaction.amount} was successful. 
@@ -126,8 +128,6 @@ of ${transaction.amount} was successful.
 `, 
 }); 
 
-{ session } 
-); 
 createdTransaction = transaction; 
 }); 
 return res.status(201).json({ 

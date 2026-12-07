@@ -128,7 +128,7 @@ export const register = async (req, res) => {
     const otpHash = hashOtp(otp);
     const otpExpiresAt = new Date(Date.now() + 10 * 60 * 1000); // 10 minutes
 
-    await User.create({
+    const user = await User.create({
       username: normalizedUsername,
       email: normalizedEmail,
       password,
