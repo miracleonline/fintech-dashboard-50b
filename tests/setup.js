@@ -1,5 +1,7 @@
 import mongoose from "mongoose";
 import { MongoMemoryReplSet } from "mongodb-memory-server";
+import { redisConnection } from "../config/redis.js";
+import { emailQueue } from "../queues/emailQueue.js"; // Include if exported
 
 let mongoReplicaSet;
 
@@ -30,4 +32,11 @@ afterAll(async () => {
   if (mongoReplicaSet) {
     await mongoReplicaSet.stop();
   }
+  if (emailQueue) {
+    await emailQueue.close();
+  }
+  if (redisConnection) {
+    await redisConnection.quit();
+  }
 });
+
