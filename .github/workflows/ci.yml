@@ -26,6 +26,10 @@ jobs:
       NODE_ENV: test
       JWT_SECRET: test-secret
       RESEND_API_KEY: re_test_123456789
+      SMTP_HOST: https://example.com
+      SMTP_PORT: 587
+      SMTP_USER: test@example.com
+      SMTP_PASSWORD: test-password
 
     steps:
       - name: Checkout repository
